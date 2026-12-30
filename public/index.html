@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omp — web mirror</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">omp</span> <span class="dim">web mirror</span></div>
+  <div class="top-actions">
+    <label class="model-picker">model
+      <select id="modelSelect">
+        <option value="stencil/meta/muse-glimmer-1.5">stencil/meta/muse-glimmer-1.5</option>
+        <option value="ollama/qwen3.5:4b">ollama/qwen3.5:4b</option>
+        <option value="ollama/qwen2.5-coder:1.5b">ollama/qwen2.5-coder:1.5b</option>
+        <option value="local/gemma-3-1b">local/gemma-3-1b</option>
+      </select>
+    </label>
+    <button id="themeBtn" title="Toggle theme">◐ theme</button>
+    <button id="paletteBtn" title="Command palette (Ctrl+K)">⌘K commands</button>
+  </div>
+</header>
+
+<main>
+  <div id="status" class="status"><span class="dot"></span> connecting…</div>
+  <div id="chat" class="chat" aria-live="polite"></div>
+  <div id="empty" class="empty">
+    <p>Ask the agent anything. Tools, thinking, and streaming all render live.</p>
+    <p class="dim">Cloud models run through the same credential store as the terminal. Local models via Ollama.</p>
+  </div>
+</main>
+
+<footer class="composer">
+  <form id="form">
+    <textarea id="input" rows="1" placeholder="Message the agent…  (Enter to send, Shift+Enter for a new line)"></textarea>
+    <button type="submit" id="sendBtn">Send</button>
+  </form>
+  <div class="hint">Enter send · Shift+Enter newline · Ctrl+K palette · <span id="meta"></span></div>
+</footer>
+
+<div id="palette" class="palette" hidden>
+  <input id="paletteInput" placeholder="Type a command…" autocomplete="off">
+  <ul id="paletteList"></ul>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

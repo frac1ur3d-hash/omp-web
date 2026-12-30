@@ -1,0 +1,14 @@
+{
+  "name": "omp-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser mirror of the omp TUI, driven over rpc-ui",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
